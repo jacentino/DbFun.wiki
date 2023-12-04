@@ -6,8 +6,11 @@ Since SqlFun requires a function signature as an input:
 ```F#
 let getBlog = sql<int -> AsyncDb<Blog>> "select * from Blog where id = @id"
 ```
-DbFun expects specification, that is less explicit, but more handful:
+DbFun allows to compose the function using various parameter and result specification objects:
+```F#
+let getBlog = builder.Sql("select * from Blog where id = @id", Params.Int "id", Results.Single<Blog>())
+```
+with carefully chosen simplifications and defaults:
 ```F#
 let getBlog = builder.Sql<int, Blog>("select * from Blog where id = @id", "id")
 ```
-
