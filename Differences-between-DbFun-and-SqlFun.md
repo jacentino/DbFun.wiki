@@ -1,5 +1,3 @@
-## Differences between DbFun and SqlFun
-
 Both tools are based on the same idea of generating functions implementing database queries.
 
 The most fundamental difference is, that since SqlFun requires a function signature as an input:
