@@ -1,15 +1,15 @@
 Both tools are based on the same idea of generating functions implementing database queries.
 
 The most fundamental difference is, that since SqlFun requires a function signature as an input:
-```F#
+```fsharp
 let getBlog = sql<int -> AsyncDb<Blog>> "select * from Blog where id = @id"
 ```
 DbFun allows to compose the function using various parameter and result specification objects:
-```F#
+```fsharp
 let getBlog = builder.Sql("select * from Blog where id = @id", Params.Int "id", Results.Single<Blog>())
 ```
 with carefully chosen simplifications and defaults:
-```F#
+```fsharp
 let getBlog = builder.Sql<int, Blog>("select * from Blog where id = @id", "id")
 ```
 
