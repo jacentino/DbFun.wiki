@@ -20,6 +20,7 @@ Other differences are:
 * parameters are never assigned positionally - simple type values or tuple fields must be explicitly named
 * results are also never assigned positionally, they can be tuples or collections of tuples, but tuple fields must be named explicitly
 * simple type or simple type collection results must be also explicitly named
+* no convention-based result transformations - master records in join and group target fields are specified using quotations
 * DbFun supports discriminated unions
 * three types of enums are supported:
   - int based 
