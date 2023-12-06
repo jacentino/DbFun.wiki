@@ -23,7 +23,11 @@ val getBlog: int -> IConnector -> Async<Blog>
 DbFun allows to generate such a function:
 ```fsharp 
 let qb = QueryBuilder(config)
-let getBlog =  qb.Sql<int, Blog>("select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy from Blog where id = @id", "id")
+let getBlog =  qb.Sql<int, Blog>(
+    "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+     from Blog 
+     where id = @id", 
+    "id")
 ```
 where `Sql` is a method responsible for building query functions using runtime code generation.
 It generates:
@@ -42,9 +46,9 @@ Functions described above don't relay on any state, so they don't need a class, 
 That means, that the most natural way is set of modules. Couple of functions, that are cohesive from some point of view, can be grouped in a module:
 ```fsharp 
 module Blogging =     
-    let getBlog = qb.Sql<int, BLog>(...)
+    let getBlog = qb.Sql<int, Blog>(...)
     let getPosts = qb.Sql<int, Post list>(...)
-    let getComments: qb.Sql<int, Comment list>(...)
+    let getComments = qb.Sql<int, Comment list>(...)
 ```
 And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free - it's enough to access one of them, without even calling it, to validate whole module.
 So, writing one unit test per module give us type safety:
