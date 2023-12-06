@@ -33,4 +33,8 @@ Other differences are:
   - `asyncdb` workflow became `dbsession`
 * better compilation error reporting  
 
-
+In short:
+* less magic
+* more explcitness
+* more composability
+* more simplicity
