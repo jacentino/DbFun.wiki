@@ -18,6 +18,7 @@ In this case, some query configuration object is needed:
 module DB = 
     let createConnection () = new SqlConnection(connectionString)
     let defaultConfig = QueryConfig.Default(createConnection)
-    let query = QueryBuilder(defaultConfig)
+    let actualConfig = <some code changing default config>
+    let query = QueryBuilder(actualConfig)
     let run f = DbCall.Run(createConnection, f)
 ```
