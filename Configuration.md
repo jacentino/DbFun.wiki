@@ -1,4 +1,4 @@
-To make DbFun work we need 
+To make DbFun work we need:
 * paremeterless function creating a database connection
 * object providing code generation functions
 * function executing queries
