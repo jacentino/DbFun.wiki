@@ -11,6 +11,7 @@ module DB =
     let run f = DbCall.Run(createConnection, f)
 ```
 The query builder object is stateless and can be safely stored as a variable in module.
+
 We will often need some additional configuration, like custom type conversions etc.
 In this case, some query configuration object is needed:
 ```fsharp 
