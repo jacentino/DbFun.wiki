@@ -40,10 +40,8 @@ No cache is needed. Assigning generated functions to variables is perfectly enou
 
 A side-effect of code generation is a validation of sql commands and all necessary type checking (i.e. whether function parameter types match query parameter types and whether function and query results are compatible).
 
-So, how to represent whole database API?
-
 Functions described above don't relay on any state, so they don't need a class, carrying state.
-That means, that the most natural way is set of modules. Couple of functions, that are cohesive from some point of view, can be grouped in a module:
+That means, that they can be simply placed in modules:
 ```fsharp 
 module Blogging =     
     let getBlog = qb.Sql<int, Blog>(...)
@@ -84,7 +82,7 @@ let run (f: IConnector -> Async<'Result>): Async<'Result> =
 ```
 Of course, DbFun provides some connonical implementation of this function.
 
-Opening and clasing connection for each query is not feasible. They can be easily composed using additional function:
+Opening and closing connection for each query is not always feasible. It's possible to compose queries using additional function:
 ```fsharp
 (fun con ->
     let postId = insertPost post con
