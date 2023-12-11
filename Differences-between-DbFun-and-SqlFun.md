@@ -35,6 +35,7 @@ Other differences are:
 
 In short:
 * less magic
-* more explcitness
+* more explicitness
 * more composability
 * more simplicity
+* more features
