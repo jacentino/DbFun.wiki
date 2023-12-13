@@ -74,6 +74,5 @@ Function parameters are mapped to query parameters. Valid parameter types are:
 * tuples
 * lists/arrays/sequences of records (for MsSql extension)
 * lists/arrays/sequences of basic types
-* arrays of basic types (for PostgreSQL and Oracle extensions)
 * options
 
