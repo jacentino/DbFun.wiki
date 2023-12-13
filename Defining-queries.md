@@ -64,16 +64,16 @@ Queries can return multiple results. Corresponding result structures must be tup
 ## Parameters
 
 Function parameters are mapped to query parameters. Valid parameter types are:
-- basic types
-- DateTime and related
-- string
-- Guid
-- enums
-- records
-- tuples
-- lists/arrays/sequences of records (for MsSql extension)
-- lists/arrays/sequences of basic types
-- options
+* basic types
+* DateTime and related
+* string
+* Guid
+* enums
+* records
+* tuples
+* lists/arrays/sequences of records (for MsSql extension)
+* lists/arrays/sequences of basic types
+* options
 
 All parameters are matched by name. Basic type parameters must be named explicitly. Records are mapped to multiple parameters with names taken from record fields. Tuples are mapped item by item with names calculated from name assigned to the whole tuple supplemented with item number.
 
@@ -83,15 +83,15 @@ member this.Sql (
         createParamSetter1: BuildParamSetter<'Params1>, 
         createParamSetter2: BuildParamSetter<'Params2>,
         ...
-        createParamSetterN: BuildParamSetter<'Params3>,
+        createParamSetterN: BuildParamSetter<'ParamsN>,
         createResultReader: BuildResultReader<'Result>)
-    : string -> 'Params1 -> 'Params2 -> ... -> 'Params3 -> DbCall<'Result>
+    : string -> 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result>
 ```
 To avoid explosion of overloaded methods, all parameters mus be specified either by name, or by builder.
 Using param builders, we canspecify parameters more detailed way, e.g. assign names to tuple items:
 ```fsharp
 let insertTag = query.Sql(    
-    "insert into tag (postId, name) values (@id, @name)",
+    "insert into tag (postId, name) values (@postId, @name)",
     Params.Tuple<int, string>("postId", "name"),
     Results.Unit)
 ```
