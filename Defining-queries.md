@@ -66,6 +66,9 @@ Queries can return multiple results. Corresponding result structures must be tup
 Function parameters are mapped to query parameters. Valid parameter types are:
 
 * basic types
+* DateTime and related
+* string
+* Guid
 * enums
 * records
 * tuples
