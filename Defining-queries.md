@@ -76,3 +76,4 @@ Function parameters are mapped to query parameters. Valid parameter types are:
 * lists/arrays/sequences of basic types
 * options
 
+All parameters are matched by name. 
