@@ -21,11 +21,11 @@ Set of `Proc` mthods allows to generate functions invoking stored procedures:
 
 ```fsharp
 member this.Proc<'Params1, 'Params2, ..., 'ParamsN, 'OutParams, 'Result> (
-            procName: string,
-            name1: string, name2: string, ..., nameN: string,
-            [<Optional>] outParamName: string, 
-            [<Optional>] resultName: string)
-            : 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result * 'OutParams> = 
+        procName: string,
+        name1: string, name2: string, ..., nameN: string,
+        [<Optional>] outParamName: string, 
+        [<Optional>] resultName: string)
+    : 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result * 'OutParams> = 
 ```
 The signature of query function is composed similarly, the difference is an additional generic parameter specify procedure output parameters.
 
