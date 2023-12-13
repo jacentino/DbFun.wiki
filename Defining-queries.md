@@ -45,9 +45,17 @@ module Blogging =
          from Blog") 
 
     let getPostsWithTagsAndComments = query.Sql<int, (Post list * Comment list * Tag list)>(
-        "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @blogId;
-         select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @blogId
-         select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @blogId",
+        "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+         from post 
+         where blogId = @blogId;
+
+         select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
+         from comment c join post p on c.postId = p.id 
+         where p.blogId = @blogId;
+
+         select t.postId, t.name 
+         from tag t join post p on t.postId = p.id 
+         where p.blogId = @blogId",
         "blogId")
 ```
 
