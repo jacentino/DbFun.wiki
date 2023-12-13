@@ -6,11 +6,11 @@ let getBlog = sql<int -> AsyncDb<Blog>> "select * from Blog where id = @id"
 ```
 DbFun allows to compose the function using various parameter and result specification objects:
 ```fsharp
-let getBlog = builder.Sql("select * from Blog where id = @id", Params.Int "id", Results.Single<Blog>())
+let getBlog = queryBuilder.Sql("select * from Blog where id = @id", Params.Int "id", Results.Single<Blog>())
 ```
 with carefully chosen simplifications and defaults:
 ```fsharp
-let getBlog = builder.Sql<int, Blog>("select * from Blog where id = @id", "id")
+let getBlog = queryBuilder.Sql<int, Blog>("select * from Blog where id = @id", "id")
 ```
 
 Other differences are:
