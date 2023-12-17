@@ -79,11 +79,11 @@ All parameters are matched by name:
 Such conventions are sometimes not enough. To cover more complex cases, the parameter builder mechanism has been provided, reflected also in `Sql` method signature:
 ```fsharp
 member this.Sql (
-        createParamSetter1: BuildParamSetter<'Params1>, 
-        createParamSetter2: BuildParamSetter<'Params2>,
+        paramSpecifier1: ParamSpecifier<'Params1>, 
+        paramSpecifier2: ParamSpecifier<'Params2>,
         ...
-        createParamSetterN: BuildParamSetter<'ParamsN>,
-        createResultReader: BuildResultReader<'Result>)
+        paramSpecifierN: ParamSpecifier<'ParamsN>,
+        resultSpecifier: ResultSpecifier<'Result>)
     : string -> 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result>
 ```
 To avoid explosion of overloaded methods, all parameters mus be specified either by name, or by builder.
@@ -132,7 +132,7 @@ member this.Sql<'Params1, 'Params2, ..., 'ParamsN> (
         [<Optional>] argName2: string, 
         ...
         [<Optional>] argNameN: string, 
-        createResultReader: BuildResultReader<'Result>)
+        resultSpecifier: ResultSpecifier<'Result>)
     : string -> 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result>
 ```
 Results can use implicit row builder:
