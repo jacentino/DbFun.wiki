@@ -170,8 +170,7 @@ Function above creates tuple of results. It can be further composed with `DbCall
 ```fsharp
     >> DbCall.Map (fun (post, comments, tags) -> { post with comments = comments; tags = tags })
 ```
-`DbFun` provides set of tools allowing to combine multiple results.
-For single master with many detail structures, applicative functor-like constuct can be used:
+For single master with many detail structures, applicative functor-like construct can be used:
 ```fsharp
 let getOnePostWithTagsAndComments = query.Sql<int, Post>(
     "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
@@ -190,26 +189,6 @@ let getOnePostWithTagsAndComments = query.Sql<int, Post>(
     <*> Results.List<string> "name")
 ```
 For combining collections of master and detail records, 'Results.Join' can be used:
-```fsharp
-let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
-    "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
-     from post 
-     where blogId = @blogId;
-
-     select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
-     from comment c join post p on c.postId = p.id 
-     where p.blogId = @blogId;
-
-     select t.postId, t.name 
-     from tag t join post p on t.postId = p.id 
-     where p.blogId = @blogId",
-    "blogId", 
-    Results.PKeyed<int, Post> "id"
-    |> Results.Join (fun (p, cs) -> { p with comments = cs }) (Results.FKeyed "postId")
-    |> Results.Join (fun (p, ts) -> { p with tags = ts })  (Results.FKeyed("postId", "name"))
-    |> Results.Unkeyed)
-```
-There is also more concise form utilizing code quotations:
 ```fsharp
 let P = any<Post>
 let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
