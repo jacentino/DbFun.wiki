@@ -20,7 +20,9 @@ Queries can also be executed transactionally:
     dbsession {
         let! postId = insertPost p
         do! insertTags postId p.tags 
-    } |> DbCall.InTransaction |> run
+    } 
+    |> DbCall.InTransaction 
+    |> run
 ```
 
 With a certain isolationlevel:
@@ -29,5 +31,7 @@ With a certain isolationlevel:
     dbsession {
         let! postId = insertPost p
         do! insertTags postId p.tags 
-    } |> DbCall.InTransactionWith IsolationLevel.RepeatableRead |> run
+    } 
+    |> DbCall.InTransactionWith IsolationLevel.RepeatableRead 
+    |> run
 ```
