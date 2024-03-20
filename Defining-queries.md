@@ -138,7 +138,9 @@ member this.Sql<'Params1, 'Params2, ..., 'ParamsN> (
 Results can use implicit row builder:
 ```fsharp
 let getBlogsBefore = query.Sql(
-    "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy from Blog where createdAt <= @createdTo", 
+    "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+     from Blog 
+     where createdAt <= @createdTo", 
     Params.Auto<DateTime> "createdTo", 
     Results.List<Blog>()) 
 ```
