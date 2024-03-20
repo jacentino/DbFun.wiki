@@ -11,7 +11,8 @@ To execute more queries on one open connection the `dbsession` computation expre
     dbsession {
         let! postId = insertPost p
         do! insertTags postId p.tags 
-    } |> DB.run
+    } 
+    |> DB.run
 ```
 
 Queries can also be executed transactionally:
