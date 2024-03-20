@@ -3,7 +3,7 @@ Query functions, defined with DbFun, return `DbCall<'Result>`, that is function 
 Such function can be executed by passing it to the run function defined in the [Configuration](Configuration) section:
 
 ```fsharp 
-    let blog = getBlog id |> run
+    let blog = getBlog id |> DB.run
 ```
 To execute more queries on one open connection the `dbsession` computation expression can be used:
 
@@ -11,7 +11,7 @@ To execute more queries on one open connection the `dbsession` computation expre
     dbsession {
         let! postId = insertPost p
         do! insertTags postId p.tags 
-    } |> run
+    } |> DB.run
 ```
 
 Queries can also be executed transactionally:
@@ -22,7 +22,7 @@ Queries can also be executed transactionally:
         do! insertTags postId p.tags 
     } 
     |> DbCall.InTransaction 
-    |> run
+    |> DB.run
 ```
 
 With a certain isolationlevel:
@@ -33,5 +33,5 @@ With a certain isolationlevel:
         do! insertTags postId p.tags 
     } 
     |> DbCall.InTransactionWith IsolationLevel.RepeatableRead 
-    |> run
+    |> DB.run
 ```
