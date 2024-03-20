@@ -209,5 +209,5 @@ let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
     |> Results.Join P.tags (Results.FKeyed("postId", "name"))
     |> Results.Unkeyed)
 ```
-More detailed documentation on working with multiple results is in the [Result transformations]() topic.
+More detailed documentation on working with multiple results is in the [Result transformations](Result-transformations) topic.
 
