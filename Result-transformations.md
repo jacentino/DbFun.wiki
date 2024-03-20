@@ -49,3 +49,21 @@ let getOnePostWithTagsAndComments = query.Sql<int, Post>(
 
 ## Advanced transformations: joins
 
+```fsharp
+let p = any<Post>
+let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
+    "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status
+     from post
+     where blogId = @blogId;
+     select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt
+     from comment c join post p on c.postId = p.id
+     where p.blogId = @blogId
+     select t.postId, t.name
+     from tag t join post p on t.postId = p.id
+     where p.blogId = @blogId",
+    "blogId", 
+    Results.PKeyed<int, Post> "id"
+    |> Results.Join p.comments (Results.FKeyed "postId")
+    |> Results.Join p.tags (Results.FKeyed("postId", "name"))
+    |> Results.Unkeyed)
+```
