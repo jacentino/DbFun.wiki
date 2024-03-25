@@ -100,3 +100,32 @@ let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
 It's more verbose, but can be useful when simple value assignment is not enough.
 
 ## Grouping
+
+This transformation groups collection of tuples of parent-child pairs using a parent object as a key. Corresponding children become items of specified field of the parent.
+
+```fsharp
+let p = any<Post>
+let getPostsWithTags = query.Sql(
+    "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
+            p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+            t.name as tagName
+     from post p left join tag t on t.postId = p.id
+     where p.id = @id",
+    Params.Int "id",
+    Results.List<Post, string option>("post", "tagName")
+    |> Results.Group p.tags)
+```    
+
+There is also alternate version, using simple function to update parent record:
+
+```fsharp
+let getPostsWithTags = query.Sql(
+    "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
+            p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+            t.name as tagName
+     from post p left join tag t on t.postId = p.id
+     where p.id = @id",
+    Params.Int "id",
+    Results.List<Post, string option>("post", "tagName")
+    |> Results.Group (fun (post, tags) -> { post with tags = tags }))
+```    
