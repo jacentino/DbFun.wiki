@@ -27,7 +27,7 @@ Usually It's not very useful to implement domain logic, but can be input for ano
    |> Results.Map(fun (post, comments, tags) -> { post with comments = comments; tags = tags })
 ```
 
-There's also applicative functor-like transformation, that  allows to apply some function on multiple results in one step:
+There's also applicative functor-like transformation, that allows to apply some function on multiple results in one step:
 
 ```fsharp
 let getOnePostWithTagsAndComments = query.Sql<int, Post>(
@@ -47,7 +47,16 @@ let getOnePostWithTagsAndComments = query.Sql<int, Post>(
     <*> Results.List<string> "name")
 ```
 
-## Advanced transformations: joins
+## Joins
+
+`Results.Join` allows to match items from one collections with items of another by key. Child objects become items of result parent object collection.
+
+The keys are not taken from actual results: 
+- the parent collection must be a sequence of tuples of primary key specifiers and actual result values; to prepare such collection `Results.PKeyed` function can be used
+- the child collection must be a sequence of tuples of foreign key specifiers and actual result values ; to prepare such collection `Results.FKeyed` function can be used
+- some results can be both parents and children; such collections should be wrapped with `Results.Keyed` function
+
+Usually, the final collection doesn't need key specifiers. They can be dropped by using `Results.Unkeyed` function.
 
 ```fsharp
 let p = any<Post>
@@ -67,3 +76,27 @@ let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
     |> Results.Join p.tags (Results.FKeyed("postId", "name"))
     |> Results.Unkeyed)
 ```
+
+Typically, target field of child collection is specified using prototype object and reflected definition, but there is also more strightforward way, based on simple functions:
+
+```fsharp
+let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
+    "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status
+     from post
+     where blogId = @blogId;
+     select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt
+     from comment c join post p on c.postId = p.id
+     where p.blogId = @blogId
+     select t.postId, t.name
+     from tag t join post p on t.postId = p.id
+     where p.blogId = @blogId",
+    "blogId", 
+    Results.PKeyed<int, Post> "id"
+    |> Results.Join (fun (post, comments) -> { post with comments = comments }) (Results.FKeyed "postId")
+    |> Results.Join (fun (post, tags) -> { post with tags = tags }) (Results.FKeyed("postId", "name"))
+    |> Results.Unkeyed)
+```
+
+It's more verbose, but can be useful when simple value assignment is not enough.
+
+## Grouping
