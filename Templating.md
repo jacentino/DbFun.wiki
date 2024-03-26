@@ -73,7 +73,8 @@ let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
 ```fsharp
 let findPosts = query.TemplatedSql ( 
     Templating.define 
-        "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status from post p
+        "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status 
+         from post p
          {{JOIN-CLAUSES}} {{WHERE-CLAUSE}} {{ORDER-BY-CLAUSE}}"
         (Templating.applyWhen (fun c -> c.name.IsSome) 
             (Templating.where "p.name like '%' + @name + '%'")
