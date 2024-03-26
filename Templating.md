@@ -1,4 +1,14 @@
+Query template is just functions taking option query parameters and returning string:
 
+```fsharp
+  'Params option -> string
+```
+
+It takes option of 'Params instead of just 'Params, because it is invoked in two modes:
+- when the query is compiled and no actual parameters exist, `None` value is passed
+- when the query is executed `Some 'Params` is passed
+
+The query function is passed to `TemplatedSql` function the same way as literal string query is passed to the `Sql` function:
 
 ```fsharp
   member this.TemplatedSql (
@@ -11,9 +21,26 @@
     this.TemplatedSql(template, Params.Auto<'Params>(name), resultSpecifier)
 ```
 
-## Criteria
+The most typical application of templated queries is searching by complex criteria, e.g.:
 
 ```fsharp
+type SortField = 
+    | Name      = 1
+    | Title     = 2
+    | Author    = 3
+    | CreatedAt = 4
+    | Status    = 5
+
+type SortDirection =
+    | Asc   = 1
+    | Desc  = 2
+
+type SortOrder = 
+    {
+        field       : SortField
+        direction   : SortDirection
+    }
+    override this.ToString() = sprintf "%A %A" this.field this.direction
 type Criteria = 
     {
         name        : string option
@@ -29,4 +56,47 @@ type Criteria =
         sortOrder   : SortOrder
     }
 ```
-## 
+
+DbFun provides simple DSL to define query templates. The template string contains placeholders, marked with double braces: {{placeholder-name}}
+That can be replaced with actual values with set of functions:
+- `expand` adds an item to some clause or creates it, if called for the first time for the placeholder
+- `applyWhen` invokes expand on template conditionally, according to query parameters
+- `applyWith` invokes expand on template passing some extract from query parameters (or default value)
+
+The `expand` function can be used to define more specific transformations:
+```fsharp
+let where = Templating.expand "WHERE-CLAUSE" " where " " and "
+let join = Templating.expand "JOIN-CLAUSES" " " " "
+let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
+```
+
+```fsharp
+let findPosts = query.TemplatedSql ( 
+    Templating.define 
+        "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status from post p
+         {{JOIN-CLAUSES}} {{WHERE-CLAUSE}} {{ORDER-BY-CLAUSE}}"
+        (Templating.applyWhen (fun c -> c.name.IsSome) 
+            (Templating.where "p.name like '%' + @name + '%'")
+        >> Templating.applyWhen (fun c -> c.title.IsSome) 
+            (Templating.where "p.title like '%' + @title + '%'")
+        >> Templating.applyWhen (fun c -> c.content.IsSome) 
+            (Templating.where "p.content like '%' + @content + '%'")
+        >> Templating.applyWhen (fun c -> c.author.IsSome) 
+            (Templating.where "p.author like '%' + @author + '%'")                
+        >> Templating.applyWhen (fun c -> c.createdFrom.IsSome) 
+            (Templating.where "p.createdAt >= @createdFrom")
+        >> Templating.applyWhen (fun c -> c.createdTo.IsSome) 
+            (Templating.where "p.createdAt <= @createdTo")
+        >> Templating.applyWhen (fun c -> c.modifiedFrom.IsSome) 
+            (Templating.where "p.modifiedAt >= @modifiedFrom")
+        >> Templating.applyWhen (fun c -> c.modifiedTo.IsSome) 
+            (Templating.where "p.modifiedAt <= @modifiedTo")
+        >> Templating.applyWhen (fun c -> not c.statuses.IsEmpty) 
+            (Templating.where "p.status in (@statuses)")
+        >> Templating.applyWhen (fun c -> not c.tags.IsEmpty) 
+            (Templating.join "join Tag t on t.postId = p.id" >> Templating.where "t.name in (@tags)")
+        >> Templating.applyWith (fun c -> c.sortOrder.ToString()) "p.createdAt asc" Templating.orderBy),
+    Params.Record<Criteria>(), 
+    Results.Seq<Post>()) 
+```
+
