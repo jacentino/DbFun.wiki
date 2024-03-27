@@ -74,8 +74,6 @@ let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
 The template can be built by function composition:
 
 ```fsharp
-let getSortOrderText c = sprintf "%A %A" c.sortOrder.field c.sortOrder.direction
-
 let findPosts = query.TemplatedSql ( 
     Templating.define 
         "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
@@ -102,7 +100,8 @@ let findPosts = query.TemplatedSql (
             (Templating.where "p.status in (@statuses)")
         >> Templating.applyWhen (fun c -> not c.tags.IsEmpty) 
             (Templating.join "join Tag t on t.postId = p.id" >> Templating.where "t.name in (@tags)")
-        >> Templating.applyWith getSortOrderText "p.createdAt asc" Templating.orderBy),
+        >> Templating.applyWith (fun c -> sprintf "%A %A" c.sortOrder.field c.sortOrder.direction) "p.createdAt asc" 
+            Templating.orderBy),
     Params.Record<Criteria>(), 
     Results.Seq<Post>()) 
 ```
