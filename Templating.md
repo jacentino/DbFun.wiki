@@ -62,7 +62,7 @@ That can be replaced with actual values with set of functions:
 - `expand` adds an item to some clause or creates it, if called for the first time for the placeholder
 - `applyWhen` invokes expand on template conditionally, according to a predicate value for given parameters 
 - `applyWith` invokes expand on template passing some extract from query parameters (or default value)
-- `define` brings string template, expand function and parameters together, creating actual template
+- `define` brings string template, template expansion function and parameters together, creating actual template
 
 The `expand` function can be used to define more specific transformations:
 ```fsharp
@@ -71,7 +71,7 @@ let join = Templating.expand "JOIN-CLAUSES" " " " "
 let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
 ```
 
-The template can be built by function composition:
+To create  final template expansion function simple function composition is used:
 
 ```fsharp
 let findPosts = query.TemplatedSql ( 
