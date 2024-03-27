@@ -100,7 +100,8 @@ let findPosts = query.TemplatedSql (
             (Templating.where "p.status in (@statuses)")
         >> Templating.applyWhen (fun c -> not c.tags.IsEmpty) 
             (Templating.join "join Tag t on t.postId = p.id" >> Templating.where "t.name in (@tags)")
-        >> Templating.applyWith (fun c -> sprintf "%A %A" c.sortOrder.field c.sortOrder.direction) "p.createdAt asc" 
+        >> Templating.applyWith 
+            (fun c -> sprintf "%A %A" c.sortOrder.field c.sortOrder.direction) "p.createdAt asc" 
             Templating.orderBy),
     Params.Record<Criteria>(), 
     Results.Seq<Post>()) 
