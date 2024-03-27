@@ -25,15 +25,15 @@ The most typical application of templated queries is searching by complex criter
 
 ```fsharp
 type SortField = 
-    | Name      = 1
-    | Title     = 2
-    | Author    = 3
-    | CreatedAt = 4
-    | Status    = 5
+    | Name      
+    | Title     
+    | Author    
+    | CreatedAt 
+    | Status    
 
 type SortDirection =
-    | Asc   = 1
-    | Desc  = 2
+    | Asc   
+    | Desc  
 
 type SortOrder = 
     {
