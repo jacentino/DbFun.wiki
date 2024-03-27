@@ -8,15 +8,15 @@ DbFun is a tool for writing data access code in F#.
 
 ## Basic usage
 
-[Configuration](../Configuration)
+[Configuration](Configuration)
 
-[Defining queries](../Defining-queries)
-* [Query builder](../Defining-queries#Query-builder)
-* [Parameters](../Defining-queries#Parameters)
-* [Results](../Defining-queries#Results)
+[Defining queries](Defining-queries)
+* [Query builder](Defining-queries#Query-builder)
+* [Parameters](Defining-queries#Parameters)
+* [Results](Defining-queries#Results)
 
-[Executing queries](../Executing-queries)
+[Executing queries](Executing-queries)
 
 ## Extensions
 
-[Templating](../Templating)
+[Templating](Templating)
