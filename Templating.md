@@ -71,6 +71,8 @@ let join = Templating.expand "JOIN-CLAUSES" " " " "
 let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
 ```
 
+The template can be built by function composition:
+
 ```fsharp
 let findPosts = query.TemplatedSql ( 
     Templating.define 
