@@ -2,6 +2,8 @@ DbFun is a tool for writing data access code in F#.
 
 ## How it works
 
+[Differences between DbFun and SqlFun](../Differences-between-DbFun-and-SqlFun)
+
 [Basic concepts](../Basic-concepts)
 
 ## Basic usage
