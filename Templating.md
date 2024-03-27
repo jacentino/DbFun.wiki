@@ -60,7 +60,7 @@ type Criteria =
 DbFun provides simple DSL to define query templates. The template string contains placeholders, marked with double braces: {{placeholder-name}}
 That can be replaced with actual values with set of functions:
 - `expand` adds an item to some clause or creates it, if called for the first time for the placeholder
-- `applyWhen` invokes expand on template conditionally, according to query parameters
+- `applyWhen` invokes expand on template conditionally, according to a predicate value for given parameters 
 - `applyWith` invokes expand on template passing some extract from query parameters (or default value)
 - `define` brings string template, expand function and parameters together, creating actual template
 
