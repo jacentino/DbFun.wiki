@@ -8,7 +8,8 @@ Assuming, that you have user-defined table type:
 create type dbo.Tag as table(
 	postId int not null,
 	name nvarchar(50) not null
-)```
+)
+```
 
 You can use TVPs either explicitly:
 
