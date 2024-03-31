@@ -1,0 +1,1 @@
+This feature is available in PostgreSQL extensions package: [DbFun.MsSql](https://www.nuget.org/packages/DbFun.Npgsql/).
