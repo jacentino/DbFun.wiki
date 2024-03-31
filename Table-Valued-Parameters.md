@@ -5,9 +5,9 @@ The configuration is simple - instead of `DbFun.Core.Builders` namespace open `D
 Assuming, that you have user-defined table type:
 
 ```TSQL
-create type dbo.Tag as table(
-	postId int not null,
-	name nvarchar(50) not null
+create type dbo.Tag as table (
+    postId int not null,
+    name nvarchar(50) not null
 )
 ```
 
