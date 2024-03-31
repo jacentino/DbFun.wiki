@@ -1,1 +1,15 @@
 TVP support is part of DbFun extension for Microsoft SQL Server: [DbFun.MsSql](https://www.nuget.org/packages/DbFun.MsSql/).
+
+The configuration is simple - instead of `DbFun.Core.Builders` namespace open `DbFun.MsSql.Builders`.
+
+You can then use TVPs either explicitly:
+
+```fsharp
+let updateTags = query.Sql(    
+    "delete from tag where postId = @id;
+    insert into tag (postId, name) select @id, name from @tags",
+    Params.Int("id"), Params.TableValuedList(TVParams.Tuple<int, string>("postId", "name"), "tags", "Tag"),
+    Results.Unit)
+```
+
+or implicitly - in this case TVP must be defined as a collection of records of type name is hte same, as corresponding user-defined table type.
