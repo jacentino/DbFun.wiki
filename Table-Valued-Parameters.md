@@ -2,7 +2,7 @@ TVP support is part of DbFun extension for Microsoft SQL Server: [DbFun.MsSql](h
 
 The configuration is simple - instead of `DbFun.Core.Builders` namespace open `DbFun.MsSql.Builders`.
 
-Assuming, that you have user-defined table type:
+Then, assuming, that you have user-defined table type:
 
 ```TSQL
 create type dbo.Tag as table (
@@ -11,7 +11,7 @@ create type dbo.Tag as table (
 )
 ```
 
-You can use TVPs either explicitly:
+you can use TVPs either explicitly:
 
 ```fsharp
 let updateTags = query.Sql(    
