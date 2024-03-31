@@ -31,3 +31,5 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
 
 [PostgreSQL array parameters](PostgreSQL-array-parameters)
+
+[PostgreSQL binary import](PostgreSQL-binary-import)
