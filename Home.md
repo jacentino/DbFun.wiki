@@ -28,4 +28,4 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 ## Extensions
 
-[Table-Valued Parameters](https://github.com/jacentino/DbFun/wiki/Table%E2%80%90Valued-Parameters)
+[Table-Valued Parameters](https://github.com/jacentino/DbFun/wiki/Table-Valued-Parameters)
