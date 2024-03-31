@@ -28,4 +28,6 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 ## Extensions
 
-[Table-Valued Parameters](https://github.com/jacentino/DbFun/wiki/Table-Valued-Parameters)
+[MS SQL Table-Valued Parameters](Table-Valued-Parameters)
+
+[PostgreSQL array parameters](PostgreSQL-array-parameters)
