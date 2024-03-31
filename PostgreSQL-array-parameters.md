@@ -1,6 +1,11 @@
 This feature is available in PostgreSQL extensions package: [DbFun.MsSql](https://www.nuget.org/packages/DbFun.NpgSql/).
 
-To make it work, implement configuration with `DbFun.Npgsql.Builders` package instead of `DbFun.Core.Builders`.
+To make it work, implement configuration with `DbFun.Npgsql.Builders` package instead of `DbFun.Core.Builders` and modify config object to support arrays:
+
+```fsharp
+let config = QueryConfig.Default(createConnection).UsePostgresArrays()
+```
+
 
 Then, just define function with an array parameter:
 
