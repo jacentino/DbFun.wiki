@@ -1,1 +1,35 @@
 [[https://github.com/jacentino/DbFun/blob/master/images/dbfun.png|alt=logo]]
+
+[Home](Home)
+
+[Basic concepts](Basic-concepts)
+
+## Basic usage
+
+[Configuration](Configuration)
+
+[Defining queries](Defining-queries)
+* [Query builder](Defining-queries#Query-builder)
+* [Parameters](Defining-queries#Parameters)
+* [Results](Defining-queries#Results)
+
+[Executing queries](Executing-queries)
+
+## Advanced features
+
+[Result transformations](Result-transformations)
+* [Basic transformations](Result-transformations#Basic-transformations)
+* [Joins](Result-transformations#Joins)
+* [Grouping](Result-transformations#Grouping)
+
+[Templating](Templating)
+
+## Extensions
+
+[MS SQL Table-Valued Parameters](Table-Valued-Parameters)
+
+[PostgreSQL array parameters](PostgreSQL-array-parameters)
+
+[PostgreSQL binary import](PostgreSQL-binary-import)
+
+[MySqlConnector bulk copy](MySqlConnector-bulk-copy)
