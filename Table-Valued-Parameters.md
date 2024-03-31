@@ -21,4 +21,4 @@ let updateTags = query.Sql(
     Results.Unit)
 ```
 
-or implicitly - in this case TVP must be defined as a collection of records of type name is hte same, as corresponding user-defined table type.
+or implicitly - in this case TVP must be defined as a collection of records of type name the same, as corresponding user-defined table type name.
