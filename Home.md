@@ -27,3 +27,5 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 [Templating](Templating)
 
 ## Extensions
+
+[Table-Valued Parameters](Table-Valued-Parameters)
