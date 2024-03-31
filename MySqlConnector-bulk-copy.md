@@ -15,6 +15,8 @@ let bulkInsertBlogs = bulkCopy.WriteToServer<Blog>()
 or using param specifiers:
 
 ```fsharp
-let bulkInsertUsers = bulkCopy.WriteToServer(BulkCopyParams.Tuple<string, string, string, byte array>("id", "name", "email", "avatar"), "userprofile")
+let bulkInsertUsers = bulkCopy.WriteToServer(
+    BulkCopyParams.Tuple<string, string, string, byte array>("id", "name", "email", "avatar"), 
+    "userprofile")
 
 ```
