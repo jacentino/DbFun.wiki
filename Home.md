@@ -15,6 +15,8 @@ DbFun is a tool for writing data access code in F#.
 * [Parameters](Defining-queries#Parameters)
 * [Results](Defining-queries#Results)
 
+## Advanced features
+
 [Executing queries](Executing-queries)
 
 [Result transformations](Result-transformations)
@@ -22,6 +24,6 @@ DbFun is a tool for writing data access code in F#.
 * [Joins](Result-transformations#Joins)
 * [Grouping](Result-transformations#Grouping)
 
-## Extensions
-
 [Templating](Templating)
+
+## Extensions
