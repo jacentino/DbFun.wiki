@@ -1,0 +1,36 @@
+## Simple queries
+
+DbFun relies on hand-written SQL and runtime code generation. It's not type-safe in a usual meaning.
+But there is quite nice equivalent. Since all query functions are generated during their module initialization, we need only one test for each data access module. E.g. to type-check the module:
+```fsharp 
+module Blogging =     
+    let getBlog = query.Sql<int, Blog>( ...
+    let getNumberOfPosts = query.Sql<intint>( ... 
+    let getPost = query.Sql<int, Post>( ...
+```
+the followin test is enough:
+```fsharp 
+[<Test>]
+member this.``Blogging module passes type checks``() = 
+    Blogging.getBlog
+```
+Accessing one module member triggers initialization of remaining members. During code generation DbFun executes query in `SchemaOnly` mode and tries to generate all needed type conversions. Typos in SQL and incorrect parameter or return types results in exceptions. 
+The downside is, that NULL checks cannot be performed this way.
+
+## Error reports
+
+Another downside of this approach is, that we cannot obtain full error report, since code generation breaks after first error.
+To improve it, the `QueryBuilder` class has `LogCompileTimeErrors` method, that intercepts code generation exceptions and writes them to mutable variable. 
+
+To use it, add follwing code to each data access module:
+
+```fsharp
+let query = query.LogCompileTimeErrors()
+```
+Then, add one test per module, like this:
+
+```fsharp 
+[<Fact>]
+let ``TestQueries passes compile-time checks``() =
+    Assert.True(Blogging.query.CompileTimeErrors.IsEmpty, sprintf "%A" TestQueries.query.CompileTimeErrors)
+```
