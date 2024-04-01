@@ -25,12 +25,14 @@ To improve it, the `QueryBuilder` class has `LogCompileTimeErrors` method, that 
 To use it, add follwing code to each data access module:
 
 ```fsharp
-let query = query.LogCompileTimeErrors()
+module Blogging = 
+    let query = query.LogCompileTimeErrors()
+    ...
 ```
 Then, add one test per module, like this:
 
 ```fsharp 
 [<Fact>]
 let ``TestQueries passes compile-time checks``() =
-    Assert.True(Blogging.query.CompileTimeErrors.IsEmpty, sprintf "%A" TestQueries.query.CompileTimeErrors)
+    Assert.True(Blogging.query.CompileTimeErrors.IsEmpty, sprintf "%A" Blogging.query.CompileTimeErrors)
 ```
