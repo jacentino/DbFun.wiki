@@ -20,7 +20,7 @@ The downside is, that NULL checks cannot be performed this way.
 ## Error reports
 
 Another downside of this approach is, that we cannot obtain full error report, since code generation breaks after first error.
-To improve it, the `QueryBuilder` class has `LogCompileTimeErrors` method, that intercepts code generation exceptions and writes them to mutable variable. 
+To improve it, the `QueryBuilder.LogCompileTimeErrors()` method has been provided. It creates new `QueryBuilder`, that intercepts code generation exceptions and collects them as `CompileTimeErrors` property. 
 
 To use it, add follwing code to each data access module:
 
