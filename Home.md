@@ -26,6 +26,8 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Templating](Templating)
 
+[Error handling](Error-handling)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
