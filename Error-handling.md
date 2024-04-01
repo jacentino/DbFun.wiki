@@ -8,7 +8,7 @@ module Blogging =
     let getNumberOfPosts = query.Sql<intint>( ... 
     let getPost = query.Sql<int, Post>( ...
 ```
-the followin test is enough:
+the following test is enough:
 ```fsharp 
 [<Test>]
 member this.``Blogging module passes type checks``() = 
