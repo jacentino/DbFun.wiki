@@ -12,7 +12,7 @@ the followin test is enough:
 ```fsharp 
 [<Test>]
 member this.``Blogging module passes type checks``() = 
-    Blogging.getBlog
+    Blogging.getBlog |> ignore
 ```
 Accessing one module member triggers initialization of remaining members. During code generation DbFun executes query in `SchemaOnly` mode and tries to generate all needed type conversions. Typos in SQL and incorrect parameter or return types results in exceptions. 
 The downside is, that NULL checks cannot be performed this way.
