@@ -8,7 +8,7 @@ It takes option of 'Params instead of just 'Params, because it is invoked in two
 - when the query is compiled and no actual parameters exist, `None` value is passed
 - when the query is executed `Some 'Params` is passed
 
-The query function is passed to `TemplatedSql` function the same way as literal string query is passed to the `Sql` function:
+The query function is passed to `Sql` function:
 
 ```fsharp
   member this.Sql (
@@ -107,3 +107,24 @@ let findPosts = query.Sql (
     Results.Seq<Post>()) 
 ```
 
+DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type.
+Thanks to it, templating can also be used to implement batch updates:
+
+```fsharp
+let insertComments = qb.Sql(
+    Templating.define
+        "insert into comment (postId, parentId, content, author, createdAt)
+         values {{VALUES}}"
+        (Templating.applyWith snd [] 
+            (Templating.enumerate "VALUES" "(@postId, content{{IDX}}, author{{IDX}}, createdAt{{IDX}})" ", ")),
+    Params.Int("postId"), Params.List<Comment>("comments"),
+    Results.Unit)
+```
+
+The `enumerate` function can be defined like below:
+
+```fsharp
+let enumerate placeholder (itemTemplate: string) separator items (template: string) = 
+    let values = List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) |> String.concat separator
+    template.Replace(sprintf "{{%s}}" placeholder, values)
+```
