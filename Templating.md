@@ -11,7 +11,7 @@ It takes option of 'Params instead of just 'Params, because it is invoked in two
 The query function is passed to `TemplatedSql` function the same way as literal string query is passed to the `Sql` function:
 
 ```fsharp
-  member this.TemplatedSql (
+  member this.Sql (
         template: 'Params option -> string,
         name: string, 
         resultSpecifier: ResultSpecifier<'Result>,
