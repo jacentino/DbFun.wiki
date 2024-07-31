@@ -108,6 +108,7 @@ let findPosts = query.Sql (
 ```
 
 DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type.
+
 Thanks to it, templating can also be used to implement batch updates:
 
 ```fsharp
@@ -125,6 +126,8 @@ The `enumerate` function can be defined like below:
 
 ```fsharp
 let enumerate placeholder (itemTemplate: string) separator items (template: string) = 
-    let values = List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) |> String.concat separator
+    let values = 
+        List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) 
+        |> String.concat separator
     template.Replace(sprintf "{{%s}}" placeholder, values)
 ```
