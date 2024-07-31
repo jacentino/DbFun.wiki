@@ -74,7 +74,7 @@ let orderBy = Templating.expand "ORDER-BY-CLAUSE" " order by " ", "
 To create  final template expansion function simple function composition is used:
 
 ```fsharp
-let findPosts = query.TemplatedSql ( 
+let findPosts = query.Sql ( 
     Templating.define 
         "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
                 p.createdAt, p.modifiedAt, p.modifiedBy, p.status 
