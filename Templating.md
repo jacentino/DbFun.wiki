@@ -109,7 +109,7 @@ let findPosts = query.Sql (
 
 Another application can be batch inserts and updates.
 
-DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and generate needed parameters:
+DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and expand the query:
 
 ```fsharp
 let insertComments = qb.Sql(
