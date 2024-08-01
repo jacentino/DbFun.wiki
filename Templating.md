@@ -107,9 +107,9 @@ let findPosts = query.Sql (
     Results.Seq<Post>()) 
 ```
 
-DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type.
+Another application can be batch inserts and updates.
 
-Thanks to it, templating can also be used to implement batch inserts or updates:
+DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and generate needed parameters:
 
 ```fsharp
 let insertComments = qb.Sql(
