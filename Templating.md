@@ -109,17 +109,20 @@ let findPosts = query.Sql (
 
 Another application can be batch inserts and updates.
 
-DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and expand the query:
+DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and expand the query.
+
+To enable this feature, the `HandleCollectionParams()` method of query builder must be called:
 
 ```fsharp
-let insertComments = qb.Sql(
-    Templating.define
-        "insert into comment (postId, parentId, content, author, createdAt)
-         values {{VALUES}}"
-        (Templating.applyWith snd [] 
-            (Templating.enumerate "VALUES" "(@postId, content{{IDX}}, author{{IDX}}, createdAt{{IDX}})" ", ")),
-    Params.Int("postId"), Params.List<Comment>("comments"),
-    Results.Unit)
+let insertComments = 
+    qb.HandleCollectionParams().Sql(
+        Templating.define
+            "insert into comment (postId, parentId, content, author, createdAt)
+             values {{VALUES}}"
+            (Templating.applyWith snd [] 
+                (Templating.enumerate "VALUES" "(@postId, content{{IDX}}, author{{IDX}}, createdAt{{IDX}})" ", ")),
+        Params.Int("postId"), Params.List<Comment>("comments"),
+        Results.Unit)
 ```
 
 The `enumerate` function can be defined like below:
@@ -127,7 +130,9 @@ The `enumerate` function can be defined like below:
 ```fsharp
 let enumerate placeholder (itemTemplate: string) separator items (template: string) = 
     let values = 
-        List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) 
-        |> String.concat separator
+        if not (List.isEmpty items) then
+            List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) |> String.concat separator
+        else
+            itemTemplate.Replace("{{IDX}}", "")
     template.Replace(sprintf "{{%s}}" placeholder, values)
 ```
