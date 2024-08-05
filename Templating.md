@@ -131,7 +131,8 @@ The `enumerate` function can be defined like below:
 let enumerate placeholder (itemTemplate: string) separator items (template: string) = 
     let values = 
         if not (List.isEmpty items) then
-            List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) |> String.concat separator
+            List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) 
+            |> String.concat separator
         else
             itemTemplate.Replace("{{IDX}}", "")
     template.Replace(sprintf "{{%s}}" placeholder, values)
