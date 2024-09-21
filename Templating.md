@@ -116,12 +116,12 @@ To enable this feature, the `HandleCollectionParams()` method of query builder m
 ```fsharp
 let insertComments = 
     qb.HandleCollectionParams().Sql(
-        Templating.define
-            "insert into comment (postId, parentId, content, author, createdAt) values {{VALUES}}"
-            (Templating.applyWith (snd >> List.length)
-              (Templating.enumerate "VALUES" "(@postId, @content{{IDX}}, @author{{IDX}}, @createdAt{{IDX}})" ", ")),
-        Params.Int("postId"), Params.List<Comment>("comments"),
-        Results.Unit)
+       Templating.define
+           "insert into comment (postId, parentId, content, author, createdAt) values {{VALUES}}"
+           (Templating.applyWith (snd >> List.length)
+             (Templating.enumerate "VALUES" "(@postId, @content{{IDX}}, @author{{IDX}}, @createdAt{{IDX}})" ", ")),
+       Params.Int("postId"), Params.List<Comment>("comments"),
+       Results.Unit)
 ```
 
 The `enumerate` function replaces occurance of a placeholder in a parent template (in the example above {{VALUES}}) with expansions of subtemplate with {{IDX}} placeholder replaced with item numbers, concatenated with some separator (comma in the example above).
