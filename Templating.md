@@ -109,7 +109,7 @@ let findPosts = query.Sql (
 
 Another application can be batch inserts and updates.
 
-DbFun handles collection parameters by creating indexed parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and expand the query.
+DbFun handles collection parameters by creating parameters for subsequent rows, even if the item is of a union or record type, so we can enumerate on the collection and expand the query. Names of such parameters are supplemented with row numbers.
 
 To enable this feature, the `HandleCollectionParams()` method of query builder must be called:
 
@@ -120,9 +120,9 @@ let insertComments =
             "insert into comment (postId, parentId, content, author, createdAt)
              values {{VALUES}}"
             (Templating.applyWith (snd >> List.length)
-                (Templating.enumerate "VALUES" "(@postId, content{{IDX}}, author{{IDX}}, createdAt{{IDX}})" ", ")),
+                (Templating.enumerate "VALUES" "(@postId, @content{{IDX}}, @author{{IDX}}, @createdAt{{IDX}})" ", ")),
         Params.Int("postId"), Params.List<Comment>("comments"),
         Results.Unit)
 ```
 
-
+The `enumerate` function replaces occurance of a placeholder in a parent template (in the example above {{VALUES}}) with expansions of subtemplate with {{IDX}} placeholder replaced with item numbers, concatenated with some separator (comma in the example above).
