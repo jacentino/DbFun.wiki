@@ -119,21 +119,10 @@ let insertComments =
         Templating.define
             "insert into comment (postId, parentId, content, author, createdAt)
              values {{VALUES}}"
-            (Templating.applyWith snd [] 
+            (Templating.applyWith (snd >> List.length)
                 (Templating.enumerate "VALUES" "(@postId, content{{IDX}}, author{{IDX}}, createdAt{{IDX}})" ", ")),
         Params.Int("postId"), Params.List<Comment>("comments"),
         Results.Unit)
 ```
 
-The `enumerate` function can be defined like below:
 
-```fsharp
-let enumerate placeholder (itemTemplate: string) separator items (template: string) = 
-    let values = 
-        if not (List.isEmpty items) then
-            List.init (List.length items) (fun i -> itemTemplate.Replace("{{IDX}}", i.ToString())) 
-            |> String.concat separator
-        else
-            itemTemplate.Replace("{{IDX}}", "")
-    template.Replace(sprintf "{{%s}}" placeholder, values)
-```
