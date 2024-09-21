@@ -117,8 +117,8 @@ To enable this feature, the `HandleCollectionParams()` method of query builder m
 let insertComments = 
     qb.HandleCollectionParams().Sql(
        Templating.define
-           "insert into comment (postId, parentId, content, author, createdAt) values {{VALUES}}"
-           (Templating.applyWith (snd >> List.length)
+          "insert into comment (postId, parentId, content, author, createdAt) values {{VALUES}}"
+          (Templating.applyWith (snd >> List.length)
              (Templating.enumerate "VALUES" "(@postId, @content{{IDX}}, @author{{IDX}}, @createdAt{{IDX}})" ", ")),
        Params.Int("postId"), Params.List<Comment>("comments"),
        Results.Unit)
