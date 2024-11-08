@@ -37,3 +37,5 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 [PostgreSQL binary import](PostgreSQL-binary-import)
 
 [MySqlConnector bulk copy](MySqlConnector-bulk-copy)
+
+[Oracle bulk copy](Oracle-bulk-copy)
