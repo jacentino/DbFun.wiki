@@ -1,4 +1,4 @@
-This feature is available in OracleManagedextensions package: [DbFun.OracleManaged](https://www.nuget.org/packages/DbFun.OracleManaged/).
+This feature is available in OracleManaged extensions package: [DbFun.OracleManaged](https://www.nuget.org/packages/DbFun.OracleManaged/).
 
 To make it work, implement configuration with `DbFun.OracleManaged` package instead of `DbFun.Core.Builders`, then create bulk copy builder object:
 
