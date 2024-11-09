@@ -28,6 +28,8 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Error handling](Error-handling)
 
+[Custom type conversions](Custom-type-conversions)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
