@@ -35,3 +35,7 @@
 [PostgreSQL binary import](PostgreSQL-binary-import)
 
 [MySqlConnector bulk copy](MySqlConnector-bulk-copy)
+
+[Oracle bulk copy](Oracle-bulk-copy)
+
+[Firebird batch commands](Firebird-batch-commands)
