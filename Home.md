@@ -39,3 +39,5 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 [MySqlConnector bulk copy](MySqlConnector-bulk-copy)
 
 [Oracle bulk copy](Oracle-bulk-copy)
+
+[Firebird batch commands](Firebird-batch-commands)
