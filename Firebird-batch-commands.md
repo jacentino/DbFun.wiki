@@ -17,7 +17,7 @@ let insertBlogs = batch.Command<Blog>(
 or using param specifiers:
 
 ```fsharp
-let batchInsertBlogs = batch.Command(
+let insertBlogs = batch.Command(
     "insert into blog (id, name, title, description, owner, createdAt, modifiedAt, modifiedBy) 
      values (@id, @name, @title, @description, @owner, @createdAt, @modifiedAt, @modifiedBy)",
     BatchParams.Record<Blog>())
