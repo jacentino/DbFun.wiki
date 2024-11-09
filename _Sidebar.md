@@ -26,6 +26,8 @@
 
 [Error handling](Error-handling)
 
+[Custom type conversions](Custom-type-conversions)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
