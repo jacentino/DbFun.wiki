@@ -30,6 +30,8 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Custom type conversions](Custom-type-conversions)
 
+[Working with multiple connections](Working-with-multiple-connections)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
