@@ -31,7 +31,7 @@ type Database =
     | Archive
 ```
 
-We define connection creation function differently:
+Then we define connection creation function differently:
 
 ```fsharp
 let createConnection = function 
@@ -39,13 +39,13 @@ let createConnection = function
     | Archive -> new SqlConnection(<archive-db-connection-string>)
 ```
 
-The run function doesn't change. It just uses new variant of createConnection:
+The `run` function doesn't change. It just uses new variant of `createConnection`:
 
 ```fsharp
 let run dbCall = DbCall.Run(createConnection, dbCall)
 ```
 
-We use another variant of `QueryBuilder` for it, allowing to utilize discriminator. 
+We also use another variant of `QueryBuilder` allowing to utilize discriminator. 
 
 Modules accessing different databases use different values of the discriminator:
 
@@ -61,7 +61,7 @@ module Blogging =
 module Archive =
     let query = QueryBuilder<Database>(Archive, createConnection)
 
-    let saveBatch = query<List<Post>, unit>(...)
+    let saveBatch = query.Sql<List<Post>, unit>(...)
 
 ```
 
