@@ -3,11 +3,11 @@ Since we don't open and close them explicitly, we haven't control over it. We ca
 E.g. when copying data from one database to another, we are forced to open and close at least one of them many times:
 ```fsharp
 dbsession {
-    let! archivedPostIds = Main.getArchivedPostIds()
+    let! archivedPostIds = Blogging.getArchivedPostIds()
     for ids in archivedPostIds |> List.chunkBySize batchSize do
-        let! batch = Main.getPostsToBeArchived(ids) 
-        Archive.saveBatch(batch) |> Archive.run |> Async.start
-        do! Main.removeArchivedPosts(ids)
+        let! batch = Blogging.getPostsToBeArchived(ids) 
+        Archiving.saveBatch(batch) |> Archiving.run |> Async.start
+        do! Blogging.removeArchivedPosts(ids)
 } |> Main.run
 ```
 DbFun provides two kinds of multiple connection support.
@@ -58,7 +58,7 @@ module Blogging =
     let removeArchivedPosts = query.Sql<List<int>, unit>(...)
 ```
 ```fsharp
-module Archive =
+module Archiving =
     let query = QueryBuilder<Database>(Archive, createConnection)
 
     let saveBatch = query.Sql<List<Post>, unit>(...)
@@ -69,10 +69,10 @@ The `run` function provides proper connections for subsequent data access functi
 
 ```fsharp
 dbsession {
-    let! archivedPostIds = Main.getArchivedPostIds()
+    let! archivedPostIds = Blogging.getArchivedPostIds()
     for ids in archivedPostIds |> List.chunkBySize batchSize do
-        let! batch = Main.getPostsToBeArchived(ids) 
-        do! Archive.saveBatch(batch) 
-        do! Main.removeArchivedPosts(ids)
+        let! batch = Blogging.getPostsToBeArchived(ids) 
+        do! Archiving.saveBatch(batch) 
+        do! Blogging.removeArchivedPosts(ids)
 } |> run
 
