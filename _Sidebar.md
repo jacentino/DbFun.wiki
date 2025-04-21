@@ -30,6 +30,8 @@
 
 [Working with multiple connections](Working-with-multiple-connections)
 
+[Processing large results](Processing-large-results)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
