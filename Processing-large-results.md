@@ -1,5 +1,7 @@
 It's possible to iterate over large result without loading it as a whole into a memory.
-When use streaming functinality, the query data reader is moved while iterating a collection.
+
+When use streaming functinality, the query data reader is moved while iterating a collection and closed when it finishes.
+
 To use it, it's enough to define query function with `FSharp.Control.AsyncSeq` as a result.
 
 ```fsharp
