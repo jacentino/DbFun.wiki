@@ -26,3 +26,5 @@ dbsession {
     return! comments |> AsyncSeq.toListAsync |> DbCall.FromAsync
 } |> run
 ```
+
+Another important limitation is, that the sequence can be iterated only once.
