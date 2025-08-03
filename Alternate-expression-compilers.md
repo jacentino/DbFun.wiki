@@ -4,7 +4,9 @@ You can configure it to use another code generation routine, thanks to compiler 
 
 ```fsharp
 type ICompiler = 
-    abstract member Compile: body: Expression * [<ParamArray>] args: ParameterExpression[]  -> 'Function when 'Function : not struct 
+    abstract member Compile: 
+        body: Expression * [<ParamArray>] args: ParameterExpression[] 
+        -> 'Function when 'Function : not struct 
 ```
 
 This feature has been added mostly to allow to use [FastExpressionCompiler](https://github.com/dadhi/FastExpressionCompiler). It significantly improves startup time (compilation is 10-40x faster) and, in some cases, runtime.
