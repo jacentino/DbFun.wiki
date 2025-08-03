@@ -32,6 +32,8 @@
 
 [Processing large results](Processing-large-results)
 
+[Alternate expression compilers](Alternate-expression-compilers]
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
