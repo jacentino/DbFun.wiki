@@ -34,6 +34,8 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Processing large results](Processing-large-results)
 
+[Alternate expression compilers](Alternate-expression-compilers)
+
 ## Extensions
 
 [MS SQL Table-Valued Parameters](Table-Valued-Parameters)
