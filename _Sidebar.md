@@ -47,3 +47,5 @@
 [Oracle bulk copy](Oracle-bulk-copy)
 
 [Firebird batch commands](Firebird-batch-commands)
+
+[Generating code with FastExpressionCompiler](Generating-code-with-FastExpressionCompiler)
