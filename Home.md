@@ -17,7 +17,7 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Executing queries](Executing-queries)
 
-[Working with Dependency Injection frameworks](Working-with-DI-containers)
+[Working with Dependency Injection frameworks](Working-with-Dependency-Injection-frameworks)
 
 ## Advanced features
 
