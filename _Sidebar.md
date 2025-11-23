@@ -15,6 +15,8 @@
 
 [Executing queries](Executing-queries)
 
+[Working with Dependency Injection frameworks](Working-with-Dependency-Injection-frameworks)
+
 ## Advanced features
 
 [Result transformations](Result-transformations)
