@@ -4,7 +4,7 @@ To use it, it's enough to define query function with `FSharp.Control.AsyncSeq` a
 
 ```fsharp
 let getAllComments = query.Sql<int, AsyncSeq<Comment>>(
-    sql "select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
+        "select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
          where p.blogId = @id",
         "id")
