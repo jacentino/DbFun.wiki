@@ -58,7 +58,7 @@ module DB =
             member __.Run f = DbCall.Run(createConnection, f)
         }
 ```
-Since `query` and `runner` are stateless objects, we can register them in DI container as singletons:
+Since `query` and `runner` are stateless objects, we can register them in a DI container as singletons:
 ```F#
     builder.Services.AddSingleton<IBloggingService, BloggingService>()
     builder.Services.AddSingleton(DB.query)
@@ -67,7 +67,7 @@ Since `query` and `runner` are stateless objects, we can register them in DI con
 
 ## Usage
 
-Let's call our query directly from controller:
+Let's call our query directly from a controller:
 
 ```F#
 [<ApiController>]
