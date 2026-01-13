@@ -81,7 +81,7 @@ In the example above:
 - the first query result is materialized as a collection of {post-id}, {post} pairs: `Results.PKeyed<int, Post> "id"`
 - the second result is materialized as a collection of {post-id}, {comment} pairs: `Results.FKeyed "postId"`; 
 then it's joined to the first result by post id, comments of the same post id are assigned to post's `comments` collection: `Results.Join p.comments ...`; the result of join is updated collection of posts
-- the third result is materialized as a collection of {post-id}, {tag-name} pairs: `Results.FKeyed("postId", "name")`; then it's joined to the posts collection from prior transformation; corresponding tags are assigned to post's '`tags` collection: `Results.Join p.tags ...`;
+- the third result is materialized as a collection of {post-id}, {tag-name} pairs: `Results.FKeyed("postId", "name")`; then it's joined to the posts collection from prior transformation; corresponding tags are assigned to post's `tags` collection: `Results.Join p.tags ...`;
 again, the result is updated collection of posts
 - at the end, the post id is dropped from the result collection, as it is used only for joins: `Results.Unkeyed`.
 
