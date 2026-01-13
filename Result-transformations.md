@@ -49,9 +49,9 @@ let getOnePostWithTagsAndComments = query.Sql<int, Post>(
 
 ## Joins
 
-`Results.Join` allows to match items from one collections with items of another by key. Child objects become items of result parent object collection.
+`Results.Join` allows to match items from one collection with items of another by key. Child objects become items of result parent object collection.
 
-The keys are not taken from actual results: 
+The keys are taken from actual results (but not from result records): 
 - the parent collection must be a sequence of tuples of primary key specifiers and actual result values; to prepare such collection `Results.PKeyed` function can be used
 - the child collection must be a sequence of tuples of foreign key specifiers and actual result values ; to prepare such collection `Results.FKeyed` function can be used
 - some results can be both parents and children; such collections should be wrapped with `Results.Keyed` function
@@ -76,6 +76,14 @@ let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
     |> Results.Join p.tags (Results.FKeyed("postId", "name"))
     |> Results.Unkeyed)
 ```
+
+In the example above:
+- the first query result is materialized as a collection of {post-id}, {post} pairs: `Results.PKeyed<int, Post> "id"`
+- the second result is materialized as a collection of {post-id}, {comment} pairs: `Results.FKeyed "postId"`; 
+then it's joined to the first result by post id, comments of the same post id are assigned to post's `comments` collection: `Results.Join p.comments ...`; the result of join is updated collection of posts
+- the third result is materialized as a collection of {post-id}, {tag-name} pairs: `Results.FKeyed("postId", "name")`; then it's joined to the posts collection from prior transformation; corresponding tags are assigned to post's '`tags` collection: `Results.Join p.tags ...`;
+again, the result is updated collection of posts
+- at the end, the post id is dropped from the result collection, as it is used only for joins: `Results.Unkeyed`.
 
 Typically, target field of child collection is specified using prototype object and reflected definition, but there is also more strightforward way, based on simple functions:
 
