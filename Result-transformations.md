@@ -49,6 +49,24 @@ let getOnePostWithTagsAndComments = query.Sql<int, Post>(
 
 ## Joins
 
+Consider retrieving posts of a prticular blog with comments. 
+
+Instead of reading two collections:
+```fsharp
+let p = any<Post>
+let getManyPostsWithComments = query.Sql<int, Post seq * Comment seq>(
+    "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status
+     from post
+     where blogId = @blogId;
+     select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt
+     from comment c join post p on c.postId = p.id
+     where p.blogId = @blogId",
+    "blogId", 
+    Results.Multiple<Post seq, Comment seq>()
+)
+```
+and joining them manually, we can use built-in DbFun mechanism.
+
 `Results.Join` allows to match items from one collection with items of another by key. Child objects become items of result parent object collection.
 
 The keys are taken from actual results (but not from result records): 
@@ -60,13 +78,44 @@ Usually, the final collection doesn't need key specifiers. They can be dropped b
 
 ```fsharp
 let p = any<Post>
+let getManyPostsWithComments = query.Sql<int, Post seq>(
+    "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status
+     from post
+     where blogId = @blogId;
+     select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt
+     from comment c join post p on c.postId = p.id
+     where p.blogId = @blogId",
+    "blogId", 
+    Results.PKeyed<int, Post> "id"
+    |> Results.Join p.comments (Results.FKeyed<int, Comment> "postId")
+    |> Results.Unkeyed)
+```
+
+In the example above:
+- the first query result becomes a collection of {post-id}, {post} pairs: `Results.PKeyed<int, Post> "id"`
+- the second result becomes a collection of {post-id}, {comment} pairs: `Results.FKeyed<int, Comment> "postId"`
+- then it's joined to the first result by post id, comments of the same post id are assigned to post's `comments` collection: `Results.Join p.comments ...`; the result of join is updated collection of posts
+- at the end, the post id is dropped from the result collection, as it is used only for join: `Results.Unkeyed`.
+
+Thanks to F# type inference, transformations can be simplified (especially, the second line):
+
+```fsharp
+    Results.PKeyed<int, _> "id"
+    |> Results.Join p.comments (Results.FKeyed "postId")
+    |> Results.Unkeyed```
+```
+
+Joins can be pipelined, e.g. we can retrieve posts, join them with comments, then join updated posts with tags:
+
+```fsharp
+let p = any<Post>
 let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
     "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status
      from post
      where blogId = @blogId;
      select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt
      from comment c join post p on c.postId = p.id
-     where p.blogId = @blogId
+     where p.blogId = @blogId;
      select t.postId, t.name
      from tag t join post p on t.postId = p.id
      where p.blogId = @blogId",
@@ -76,15 +125,6 @@ let getManyPostsWithTagsAndComments = query.Sql<int, Post seq>(
     |> Results.Join p.tags (Results.FKeyed("postId", "name"))
     |> Results.Unkeyed)
 ```
-
-In the example above:
-- the first query result becomes a collection of {post-id}, {post} pairs: `Results.PKeyed<int, Post> "id"`
-- the second result becomes a collection of {post-id}, {comment} pairs: `Results.FKeyed "postId"`
-- then it's joined to the first result by post id, comments of the same post id are assigned to post's `comments` collection: `Results.Join p.comments ...`; the result of join is updated collection of posts
-- the third result becomes a collection of {post-id}, {tag-name} pairs: `Results.FKeyed("postId", "name")`
-- then it's joined to the posts collection from prior transformation; corresponding tags are assigned to post's `tags` collection: `Results.Join p.tags ...`;
-again, the result is updated collection of posts
-- at the end, the post id is dropped from the result collection, as it is used only for joins: `Results.Unkeyed`.
 
 Typically, target field of child collection is specified using prototype object and reflected definition, but there is also more strightforward way, based on simple functions:
 
