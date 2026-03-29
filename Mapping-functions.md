@@ -1,6 +1,6 @@
 Function mapping allows to execute some arbitrary code when mapping query result to application data.
 
-It's quite similar to [custom conversions](Custom-type-conversions). The difference is, that parameter names are used to identify result columns.
+It's quite similar to [custom conversions](Custom-type-conversions). The difference is, that we can specify many parameters, and their names identify result columns.
 
 The mapping can be specified in configuration:
 
