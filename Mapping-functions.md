@@ -5,7 +5,8 @@ It's quite similar to [custom conversions](Custom-type-conversions). The differe
 The mapping can be specified in configuration:
 
 ```f#
-let config = defaultConfig.AddRowFunctionMapper(fun userId name email created -> User(userId, name, email, created))
+let config = 
+    defaultConfig.AddRowFunctionMapper(fun userId name email created -> User(userId, name, email, created))
 ```
 or directly
 
