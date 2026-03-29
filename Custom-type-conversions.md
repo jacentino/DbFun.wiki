@@ -6,7 +6,7 @@ Consider one-case union, adding some business value to primitive type, e.g.:
 type EmailAddress = EmailAddress of string
 ```
 
-The `QueryConfig.AddParamaterConverter` method allows to convert value used as a parameter:
+The `QueryConfig.AddParameterConverter` method allows to convert value used as a parameter:
 
 ```fsharp
 let config = config.AddParameterConverter (fun (EmailAddress s) -> s)
