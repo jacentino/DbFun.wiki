@@ -18,5 +18,5 @@ let getUser = query.Sql(
 ```
 **CAUTION**
 
-To preserve parameter names, use curried ones. Tuppled parameters will be recognised as one parameter of tuple type without component names.
+To preserve parameter names, use curried ones. Tupled parameters will be recognised as one parameter of tuple type without component names.
 
