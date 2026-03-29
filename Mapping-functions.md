@@ -17,5 +17,6 @@ let getUser = query.Sql(
     Results.List(Rows.Function(fun userId name email created -> User(userId, name, email, created)))
 ```
 **CAUTION**
+
 To preserve parameter names, use curried ones. Tuppled parameters will be recognised as one parameter of tuple type without component names.
 
