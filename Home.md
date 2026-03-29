@@ -32,6 +32,8 @@ It is successor of [SqlFun](https://github.com/jacentino/SqlFun). Differences ar
 
 [Custom type conversions](Custom-type-conversions)
 
+[Classes as parameters and results](Mapping-classes)
+
 [Working with multiple connections](Working-with-multiple-connections)
 
 [Processing large results](Processing-large-results)
