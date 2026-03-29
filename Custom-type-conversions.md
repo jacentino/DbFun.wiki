@@ -1,4 +1,4 @@
-Our models contains sometimes values, that are not directly convertible to database-compatible values. To handle such values, DbFun allows to definecustom conversions.
+Our models contains sometimes values, that are not directly convertible to database-compatible values. To handle such values, DbFun allows to define custom conversions.
 
 Consider one-case union, adding some business value to primitive type, e.g.:
 
