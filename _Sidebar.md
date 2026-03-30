@@ -30,6 +30,10 @@
 
 [Custom type conversions](Custom-type-conversions)
 
+[Classes as parameters and results](Mapping-classes)
+
+[Mapping results to functions](Mapping-functions)
+
 [Working with multiple connections](Working-with-multiple-connections)
 
 [Processing large results](Processing-large-results)
