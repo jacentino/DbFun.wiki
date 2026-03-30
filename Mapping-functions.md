@@ -14,7 +14,7 @@ or directly
 let getUser = query.Sql(
     "select userId, name, email, created from User where userId = @userId", 
     Params.Int("userId"), 
-    Results.Optional(Rows.Function(fun userId name email created -> User(userId, name, email, created)))
+    Results.Single(Rows.Function(fun userId name email created -> User(userId, name, email, created)))
 ```
 **CAUTION**
 
