@@ -14,9 +14,9 @@ or directly
 let getUser = query.Sql(
     "select userId, name, email, created from User where userId = @userId", 
     Params.Int("userId"), 
-    Results.List(Rows.Function(fun userId name email created -> User(userId, name, email, created)))
+    Results.Optional(Rows.Function(fun userId name email created -> User(userId, name, email, created)))
 ```
 **CAUTION**
 
-To preserve parameter names, use curried ones. Tupled parameters will be recognised as one parameter of tuple type without component names.
+To preserve parameter names, use curried ones. Tupled parameters will be recognized as one parameter of tuple type without component names.
 
