@@ -14,7 +14,7 @@ type User(
     member __.Created   = created
 ```
 
-Its properties can be mapped as query parameters using following configuration:
+Its properties can be mapped to query parameters using following configuration:
 
 ```f#
 let config = defaultConfig.AddParamPropertyMapper<User>()
