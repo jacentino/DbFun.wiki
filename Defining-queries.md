@@ -86,7 +86,7 @@ member this.Sql (
         resultSpecifier: ResultSpecifier<'Result>)
     : string -> 'Params1 -> 'Params2 -> ... -> 'ParamsN -> DbCall<'Result>
 ```
-To avoid explosion of overloaded methods, all parameters mus be specified either by name, or by builder.
+To avoid explosion of overloaded methods, all parameters of a particular query must be specified either by name, or by builder.
 Using param builders, we can specify parameters more detailed way, e.g. assign names to tuple items:
 ```fsharp
 let insertTag = query.Sql(    
